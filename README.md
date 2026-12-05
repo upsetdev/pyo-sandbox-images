@@ -30,7 +30,8 @@ cosign verify ghcr.io/upsetdev/pyo-sandbox-images/base:24.04 \
 | build-essential, pkg-config, cmake, ninja | Ubuntu's | Ubuntu |
 | Python 3.12 with pip, venv and headers | Ubuntu's | Ubuntu |
 | uv, uvx | 0.13.8 | Astral's image |
-| Node.js with npm | 24.22.3 LTS | nodejs.org |
+| Node.js | 24.22.3 LTS | nodejs.org |
+| npm | 11.21.3 | npm |
 | pnpm | 12.21.0 | corepack 0.36.0 |
 | Bun | 1.4.4 | GitHub release |
 | Deno | 2.9.8 | GitHub release |
