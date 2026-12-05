@@ -12,7 +12,7 @@ Both images carry a copy of this file in `/usr/share/doc/pyo-sandbox-images/THIR
 | --- | --- | --- | --- |
 | uv, uvx | 0.13.8 | MIT or Apache-2.0 | https://github.com/astral-sh/uv |
 | Node.js | 24.22.3 | MIT, with what it bundles under the licenses in its LICENSE file (`/usr/share/doc/nodejs/LICENSE`) | https://nodejs.org, https://github.com/nodejs/node |
-| npm (bundled with Node.js) | the one in Node.js 24.22.3 | Artistic-2.0 | https://github.com/npm/cli |
+| npm | 11.21.3 | Artistic-2.0 | https://github.com/npm/cli |
 | corepack | 0.36.0 | MIT | https://github.com/nodejs/corepack |
 | pnpm | 12.21.0 | MIT | https://github.com/pnpm/pnpm |
 | Bun | 1.4.4 | MIT. It includes JavaScriptCore and parts of WebKit, which are LGPL-2.0, and other libraries listed at https://bun.sh/docs/project/licensing | https://github.com/oven-sh/bun |

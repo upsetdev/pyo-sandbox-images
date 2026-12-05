@@ -14,6 +14,7 @@
 ARG UBUNTU=ubuntu:24.04@sha256:73b999393d07f2bf65a40373778a44dc9a6d54ad7718d29247d8ff9413c4d6a8
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.13.8@sha256:5cc1805e2426484abca4ad46ea783bab281fdb225fd82d8ce6d66a81254bac85
 ARG NODE_VERSION=24.22.3
+ARG NPM_VERSION=11.21.3
 ARG COREPACK_VERSION=0.36.0
 ARG PNPM_VERSION=12.21.0
 ARG BUN_VERSION=1.4.4
@@ -30,7 +31,7 @@ ARG OPENCODE_VERSION=1.19.5
 FROM ${UV_IMAGE} AS uv
 
 FROM ${UBUNTU}
-ARG NODE_VERSION COREPACK_VERSION PNPM_VERSION BUN_VERSION DENO_VERSION \
+ARG NODE_VERSION NPM_VERSION COREPACK_VERSION PNPM_VERSION BUN_VERSION DENO_VERSION \
     GH_VERSION DOCKER_VERSION BUILDX_VERSION COMPOSE_VERSION \
     CLAUDE_CODE_VERSION CODEX_VERSION OPENCODE_VERSION
 ARG TARGETARCH
@@ -97,7 +98,8 @@ RUN set -eux; \
     gh --version
 
 # Node.js LTS, the official build, then pnpm through corepack. pnpm is
-# fetched now, so it works in a sandbox without network too.
+# fetched now, so it works in a sandbox without network too. npm is
+# pinned apart from Node.js, to take its security fixes sooner.
 RUN set -eux; \
     case "$TARGETARCH" in \
       amd64) arch=x64 ;; arm64) arch=arm64 ;; \
@@ -114,6 +116,7 @@ RUN set -eux; \
     # Its license, with those of what it bundles, where docs go.
     install -d /usr/share/doc/nodejs; \
     mv /usr/local/LICENSE /usr/share/doc/nodejs/LICENSE; \
+    npm install -g "npm@$NPM_VERSION"; \
     npm install -g "corepack@$COREPACK_VERSION"; \
     corepack enable pnpm; \
     COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack install -g "pnpm@$PNPM_VERSION"; \
