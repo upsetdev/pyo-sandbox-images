@@ -220,6 +220,10 @@ RUN set -eux; \
       libopus0 librsvg2-common libwnck-3-0 libx264-164 libyuv0 openbox pcmanfm \
       wmctrl x11-xserver-utils xdg-utils xdotool xfce4-terminal xvfb \
       xwallpaper; \
+    # dbus-launch, which starts the session, needs a machine id. base has
+    # an empty /etc/machine-id, which D-Bus's is a link to. In machine
+    # mode systemd puts the sandbox's own there.
+    dbus-uuidgen > /etc/machine-id; \
     rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*.deb
 
 # The browser, one per architecture. Its name, version and path go to

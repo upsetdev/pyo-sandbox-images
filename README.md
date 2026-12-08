@@ -29,6 +29,7 @@ cosign verify ghcr.io/upsetdev/pyo-sandbox-images/base:24.04 \
 | git, curl, wget, jq, ripgrep, zip, unzip, xz, less, vim (tiny), nano, openssh-client, rsync, gnupg, procps, iproute2, ping, dig, netcat, lsof, file, sudo | Ubuntu's | Ubuntu |
 | build-essential, pkg-config, cmake, ninja | Ubuntu's | Ubuntu |
 | Python 3.12 with pip, venv and headers | Ubuntu's | Ubuntu |
+| systemd, as `/sbin/init`, and D-Bus | Ubuntu's | Ubuntu |
 | uv, uvx | 0.13.8 | Astral's image |
 | Node.js | 24.22.3 LTS | nodejs.org |
 | npm | 11.21.3 | npm |
@@ -42,6 +43,8 @@ cosign verify ghcr.io/upsetdev/pyo-sandbox-images/base:24.04 \
 | opencode `opencode` | 1.19.5 | npm |
 
 The Docker CLI has no daemon in the image. Point it at one with `DOCKER_HOST`.
+
+systemd is there for machine mode. In machine mode pyo-envd sets the sandbox up, then hands PID 1 to systemd, so the sandbox can run what needs it: Docker's daemon, k3s, Tailscale. They aren't in the image. Install them in the sandbox. Without machine mode pyo-envd stays PID 1 and nothing starts systemd.
 
 Locales: `C.UTF-8` (the default) and `en_US.UTF-8`.
 

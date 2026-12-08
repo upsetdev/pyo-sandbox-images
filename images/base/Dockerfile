@@ -7,6 +7,13 @@
 # doesn't use the image's User, Env, WorkingDir or Cmd. So every tool here
 # lives on that PATH and nothing relies on ENV.
 #
+# systemd is here for machine mode: pyo-envd sets the sandbox up, then
+# hands PID 1 to /lib/systemd/systemd. It writes its own unit at boot and
+# masks systemd's network, resolver and console units itself, so the
+# image has no unit for it and masks none. Without machine mode nothing
+# starts systemd. Docker's daemon, k3s and Tailscale aren't in the image:
+# they're installed in the sandbox.
+#
 # Versions are pinned below. Bumping one is a one-line change. Downloads
 # are checked against the sha256 their project publishes beside them, and
 # apt repositories against their signing key's fingerprint.
@@ -47,15 +54,25 @@ ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8
 
 # Ubuntu's packages. The ubuntu image is already minimized: dpkg leaves
 # out man pages and docs. Weekly builds pick up security updates.
+# systemd, its /sbin/init (systemd-sysv) and D-Bus, which systemd's
+# logind needs, are for machine mode.
 RUN set -eux; \
     apt-get update; \
     apt-get -y upgrade; \
     apt-get install -y --no-install-recommends \
-      bash-completion build-essential ca-certificates cmake curl dnsutils \
-      file git gnupg iproute2 iputils-ping jq less locales lsof nano \
-      netcat-openbsd ninja-build openssh-client pkg-config procps \
+      bash-completion build-essential ca-certificates cmake curl dbus \
+      dnsutils file git gnupg iproute2 iputils-ping jq less locales lsof \
+      nano netcat-openbsd ninja-build openssh-client pkg-config procps \
       python-is-python3 python3 python3-dev python3-pip python3-venv \
-      ripgrep rsync sudo tzdata unzip vim-tiny wget xz-utils zip; \
+      ripgrep rsync sudo systemd systemd-sysv tzdata unzip vim-tiny wget \
+      xz-utils zip; \
+    # Installing them leaves a machine id in the image: systemd's in
+    # /etc/machine-id and D-Bus's in a file of its own. Ubuntu ships
+    # /etc/machine-id empty, so it's emptied again. D-Bus's becomes a link
+    # to it, as on a booted Ubuntu. As a file, systemd would take it for
+    # every sandbox in machine mode, where each one gets its own.
+    : > /etc/machine-id; \
+    ln -sf /etc/machine-id /var/lib/dbus/machine-id; \
     # C.UTF-8 is built in. en_US.UTF-8 too, for tools that ask for it.
     sed -i 's/^# *en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen; \
     locale-gen; \

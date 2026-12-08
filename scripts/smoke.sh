@@ -66,6 +66,10 @@ tools() {
     v sudo         sudo --version
     v locale       sh -c "locale -a | grep -ix en_US.utf8"
     v tzdata       sh -c "test -f /usr/share/zoneinfo/UTC && echo /usr/share/zoneinfo/UTC"
+    v systemd      systemctl --version
+    v init         sh -c "[ \"\$(readlink -e /sbin/init)\" = \"\$(readlink -e /lib/systemd/systemd)\" ] && readlink -e /sbin/init"
+    v dbus         dbus-daemon --version
+    v machine-id   sh -c "[ \"\$(readlink /var/lib/dbus/machine-id)\" = /etc/machine-id ] && echo \"D-Bus uses /etc/machine-id\""
     v gcc          gcc --version
     v make         make --version
     v pkg-config   pkg-config --version
